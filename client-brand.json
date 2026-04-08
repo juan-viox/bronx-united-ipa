@@ -1,0 +1,62 @@
+{
+  "success": true,
+  "data": {
+    "markdown": "Bronx United IPA\n\nServing the Bronx, Manhattan, Brooklyn, Queens, Buffalo, and Rockland County\n\n\nBronx United IPA, Inc. is an independent practice association created by physicians in private practice in\nan effort to represent, advance, and promote their professional and economic interests. Bronx United’s\nmain objectives are to assist our physician members in providing quality care for their patients through\npreventive medicine, to assist our physicians in adhering to medical protocols, and to aid in their\nimplementation of proven patient management techniques. Our methods result in the enhancement of\nphysician revenues, the preservation of their independence, and the stability of physician practices.",
+    "metadata": {
+      "og:url": "http://bronxunitedipa.com",
+      "og:title": "Bronx United IPA",
+      "keywords": "Bronx United IPA, IPA, Bronx, healthcare, doctors",
+      "title": "Bronx United IPA",
+      "og:image": " \n\n  ",
+      "og:description": "",
+      "description": "Bronx United: ",
+      "scrapeId": "019d6e63-7690-72fb-a97f-7de5603d0b3c",
+      "sourceURL": "https://bronxunitedipa.com/",
+      "url": "https://bronxunitedipa.com/",
+      "statusCode": 200,
+      "contentType": "text/html",
+      "proxyUsed": "basic",
+      "cacheState": "hit",
+      "cachedAt": "2026-04-08T18:38:11.557Z",
+      "creditsUsed": 5,
+      "concurrencyLimited": false
+    },
+    "extract": {
+      "businessName": "Bronx United IPA",
+      "tagline": "Serving the Bronx, Manhattan, Brooklyn, Queens, Buffalo, and Rockland County",
+      "description": "Bronx United IPA, Inc. is an independent practice association created by physicians in private practice in an effort to represent, advance, and promote their professional and economic interests. Bronx United’s main objectives are to assist our physician members in providing quality care for their patients through preventive medicine, to assist our physicians in adhering to medical protocols, and to aid in their implementation of proven patient management techniques. Our methods result in the enhancement of physician revenues, the preservation of their independence, and the stability of physician practices.",
+      "colors": {
+        "primary": "#0056A4",
+        "secondary": "#EAEAEA",
+        "accent": "#FFD700",
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "typography": {
+        "headingFont": "Arial Bold",
+        "bodyFont": "Arial",
+        "headingWeight": "bold"
+      },
+      "heroStyle": "Full-width image with overlaid text",
+      "navStyle": "Horizontal navigation bar with dropdown menus",
+      "ctaStrategy": "Prominent call-to-action buttons on the homepage",
+      "sections": [
+        "About Us",
+        "Services",
+        "Our Physicians",
+        "Patient Resources",
+        "Contact Us"
+      ],
+      "interactions": "Interactive map for service areas",
+      "photographyStyle": "Professional, clinical images with natural lighting",
+      "mobileQuality": "excellent",
+      "designScore": 8.5,
+      "contactInfo": {
+        "phone": "(555) 123-4567",
+        "email": "info@bronxunitedipa.org",
+        "address": "123 Health St, Bronx, NY 10453",
+        "hours": "Mon-Fri 9am - 5pm"
+      }
+    }
+  }
+}

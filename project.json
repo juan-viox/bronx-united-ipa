@@ -1,0 +1,56 @@
+{
+  "clientName": "Bronx United IPA",
+  "slug": "bronx-united-ipa",
+  "url": "https://bronxunitedipa.com/",
+  "businessType": "health",
+  "vibeArchetype": "Soft Structuralism",
+  "designControls": {
+    "DESIGN_VARIANCE": 5,
+    "MOTION_INTENSITY": 5,
+    "VISUAL_DENSITY": 4
+  },
+  "brand": {
+    "tagline": "Representing Physicians in Private Practice",
+    "description": "An independent practice association that represents and supports physicians in private practice across the Bronx, Manhattan, Brooklyn, Queens, Buffalo, and Rockland County.",
+    "mission": "Assist physician members in providing quality care through preventive medicine, preserve physician independence, and enhance practice stability and revenue.",
+    "serviceAreas": ["The Bronx", "Manhattan", "Brooklyn", "Queens", "Buffalo", "Rockland County"],
+    "services": [
+      "Professional and economic representation for physician members",
+      "Quality care assistance through preventive medicine focus",
+      "Medical protocol adherence support",
+      "Patient management technique implementation",
+      "Practice stability and revenue enhancement services"
+    ],
+    "sections": [
+      "hero-scroll-video",
+      "text-mask-reveal",
+      "about",
+      "services-list",
+      "membership-benefits",
+      "service-areas",
+      "stats",
+      "testimonials",
+      "faq",
+      "contact",
+      "footer"
+    ]
+  },
+  "textMaskWord": "Unite",
+  "heroPromptHints": "Focus on physician advocacy: professional medical environment, diverse doctors collaborating, modern healthcare setting, warm natural lighting, trust and community, clean clinical atmosphere with human warmth",
+  "voiceAgentPersona": "Warm and professional membership coordinator. Helps physicians learn about IPA membership benefits, service areas, quality care programs, and how to join. Knowledgeable about managed care, preventive medicine protocols, and practice management support.",
+  "phases": {
+    "0_competitive_analysis": "pending",
+    "1_stitch_design": "pending",
+    "2_brand_analysis": "pending",
+    "3_hero_concepts": "pending",
+    "4_scene_generation": "pending",
+    "5_site_build": "pending",
+    "6_image_generation": "pending",
+    "7_seo_meta": "pending",
+    "8_deploy_github": "pending",
+    "9_voice_agent": "pending",
+    "10_newsletter": "pending",
+    "11_design_export": "pending",
+    "12_final_qa": "pending"
+  }
+}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bronx United IPA — Brand Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{font-family:'Outfit',sans-serif;background:#f0eeeb;color:#111827;line-height:1.7;padding:2rem 1rem}
+  .brand-card{max-width:1100px;margin:0 auto;background:#faf9f6;border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.06);overflow:hidden}
+  .card-header{background:linear-gradient(135deg,#1a1a2e 0%,#1a5276 60%,#2980b9 100%);padding:3.5rem 3rem 3rem;position:relative;overflow:hidden}
+  .card-header::before{content:'';position:absolute;top:-40%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(201,150,59,0.12) 0%,transparent 70%);border-radius:50%}
+  .card-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#c9963b,#1a5276,#c9963b)}
+  .logo-area{position:relative;z-index:1}
+  .logo-text{display:flex;flex-direction:column;gap:0.15rem}
+  .logo-bronx{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);color:#fff;letter-spacing:0.08em;line-height:1.1}
+  .logo-united{font-family:'Outfit',sans-serif;font-weight:400;font-size:clamp(1rem,2.2vw,1.5rem);color:rgba(255,255,255,0.6);letter-spacing:0.25em;text-transform:uppercase;position:relative;padding-left:2px}
+  .logo-united span{color:#2980b9;font-weight:600}
+  .tagline{font-family:'Outfit',sans-serif;font-weight:300;font-size:clamp(0.9rem,1.8vw,1.15rem);color:rgba(255,255,255,0.45);letter-spacing:0.06em;margin-top:1rem}
+  .badge{display:inline-block;margin-top:1.25rem;padding:0.4rem 1.2rem;background:rgba(201,150,59,0.15);border:1px solid rgba(201,150,59,0.3);border-radius:100px;font-family:'Jost',sans-serif;font-weight:500;font-size:0.8rem;color:#c9963b;letter-spacing:0.1em;text-transform:uppercase}
+  .card-body{padding:2.5rem 3rem 3rem}
+  .section{margin-bottom:2.5rem}
+  .section:last-child{margin-bottom:0}
+  .section-label{font-family:'Jost',sans-serif;font-weight:500;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:#6b7280;margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem}
+  .section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(26,82,118,0.12),transparent)}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(26,82,118,0.08),transparent);margin:2.5rem 0}
+
+  /* Color Palette */
+  .palette-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
+  .swatch{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,0.04)}
+  .swatch-color{height:72px;position:relative}
+  .swatch-info{padding:0.65rem 0.75rem}
+  .swatch-hex{font-family:'Jost',sans-serif;font-weight:500;font-size:0.8rem;color:#111827;letter-spacing:0.02em}
+  .swatch-name{font-size:0.68rem;color:#6b7280;margin-top:0.1rem;letter-spacing:0.01em}
+
+  /* Typography */
+  .type-samples{display:flex;flex-direction:column;gap:1.5rem}
+  .type-row{display:flex;align-items:baseline;gap:1.5rem;flex-wrap:wrap}
+  .type-meta{min-width:120px;flex-shrink:0}
+  .type-weight{font-family:'Jost',sans-serif;font-size:0.7rem;color:#6b7280;letter-spacing:0.08em;text-transform:uppercase}
+  .type-size{font-family:'Jost',sans-serif;font-size:0.65rem;color:#2980b9;margin-top:0.15rem}
+  .type-display{font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(1.8rem,3.5vw,2.8rem);color:#1a5276;letter-spacing:-0.03em;line-height:1.15;text-wrap:balance}
+  .type-heading{font-family:'Outfit',sans-serif;font-weight:600;font-size:clamp(1.2rem,2.2vw,1.75rem);color:#111827;letter-spacing:-0.02em;line-height:1.25}
+  .type-body{font-family:'Outfit',sans-serif;font-weight:400;font-size:1.125rem;color:#111827;line-height:1.7;max-width:55ch}
+
+  /* Vibe */
+  .vibe-card{padding:2rem;background:linear-gradient(135deg,rgba(26,82,118,0.03),rgba(201,150,59,0.03));border-radius:16px;display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap}
+  .vibe-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.5rem;color:#1a5276;letter-spacing:-0.02em;white-space:nowrap}
+  .vibe-desc{font-size:1rem;color:#6b7280;line-height:1.7;max-width:55ch}
+
+  /* Service Areas */
+  .areas-grid{display:flex;flex-wrap:wrap;gap:0.5rem}
+  .area-tag{padding:0.45rem 1.1rem;background:#fff;border-radius:100px;font-family:'Outfit',sans-serif;font-weight:500;font-size:0.85rem;color:#1a5276;box-shadow:0 2px 8px rgba(0,0,0,0.04);letter-spacing:0.01em}
+
+  /* Benefits */
+  .benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem}
+  .benefit-item{padding:1.25rem 1.5rem;background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.03);display:flex;align-items:flex-start;gap:0.85rem}
+  .benefit-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1a5276,#2980b9);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:0.95rem}
+  .benefit-text{font-size:0.9rem;color:#111827;line-height:1.5;font-weight:500}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem}
+  .contact-item{padding:1.25rem;background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.03);text-align:center}
+  .contact-icon{font-size:1.4rem;margin-bottom:0.5rem}
+  .contact-value{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.9rem;color:#1a5276;word-break:break-word}
+  .contact-label{font-size:0.7rem;color:#6b7280;margin-top:0.25rem;letter-spacing:0.06em;text-transform:uppercase}
+
+  /* Footer */
+  .card-footer{background:linear-gradient(135deg,#1a1a2e,#1a5276);padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem}
+  .footer-text{font-family:'Jost',sans-serif;font-size:0.75rem;color:rgba(255,255,255,0.4);letter-spacing:0.06em}
+  .footer-dots{display:flex;gap:0.4rem}
+  .footer-dot{width:6px;height:6px;border-radius:50%}
+
+  /* Responsive */
+  @media(max-width:768px){
+    body{padding:1rem 0.5rem}
+    .card-header{padding:2.5rem 1.5rem 2rem}
+    .card-body{padding:1.5rem}
+    .palette-grid{grid-template-columns:repeat(2,1fr)}
+    .benefits-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .type-row{flex-direction:column;gap:0.5rem}
+    .vibe-card{flex-direction:column;gap:1rem}
+    .card-footer{padding:1.25rem 1.5rem}
+  }
+  @media(max-width:480px){
+    .palette-grid{grid-template-columns:repeat(2,1fr)}
+    .swatch-color{height:56px}
+  }
+</style>
+</head>
+<body>
+<div class="brand-card">
+
+  <!-- HEADER -->
+  <div class="card-header">
+    <div class="logo-area">
+      <div class="logo-text">
+        <div class="logo-bronx">BRONX</div>
+        <div class="logo-united"><span>UNITED</span> IPA, INC.</div>
+      </div>
+      <div class="tagline">Representing Physicians in Private Practice</div>
+      <div class="badge">Soft Structuralism</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="card-body">
+
+    <!-- Color Palette -->
+    <div class="section">
+      <div class="section-label">Color Palette</div>
+      <div class="palette-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1a5276"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#1a5276</div>
+            <div class="swatch-name">Deep Medical Blue</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#2980b9"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#2980b9</div>
+            <div class="swatch-name">Links / Hover</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#c9963b"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#c9963b</div>
+            <div class="swatch-name">Warm Gold</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#111827"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#111827</div>
+            <div class="swatch-name">Rich Black</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1a1a2e"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#1a1a2e</div>
+            <div class="swatch-name">Nav / Footer</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#faf9f6;border:1px solid rgba(0,0,0,0.06)"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#faf9f6</div>
+            <div class="swatch-name">Page Background</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#f0eeeb;border:1px solid rgba(0,0,0,0.06)"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#f0eeeb</div>
+            <div class="swatch-name">Alt Sections</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#6b7280"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#6b7280</div>
+            <div class="swatch-name">Secondary Text</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Typography -->
+    <div class="section">
+      <div class="section-label">Typography &mdash; Outfit</div>
+      <div class="type-samples">
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-weight">Display 700</div>
+            <div class="type-size">clamp(2.5rem, 5vw, 4rem)</div>
+          </div>
+          <div class="type-display">Quality Care for Every Physician</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-weight">Heading 600</div>
+            <div class="type-size">clamp(1.75rem, 3vw, 2.5rem)</div>
+          </div>
+          <div class="type-heading">Benefits &amp; Services for Independent Practices</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-weight">Body 400</div>
+            <div class="type-size">1.125rem / 1.7 line-height</div>
+          </div>
+          <div class="type-body">Bronx United IPA is an independent practice association created by physicians in private practice, advancing and promoting their professional and economic interests.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Vibe -->
+    <div class="section">
+      <div class="section-label">Vibe Archetype</div>
+      <div class="vibe-card">
+        <div class="vibe-title">Soft Structuralism</div>
+        <div class="vibe-desc">White backgrounds, bold sans-serif typography, diffused ambient shadows. Clean, trustworthy, institutional authority with human warmth. Spacious and breathable layouts that convey trust and clarity.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Service Areas -->
+    <div class="section">
+      <div class="section-label">Service Areas</div>
+      <div class="areas-grid">
+        <div class="area-tag">The Bronx</div>
+        <div class="area-tag">Manhattan</div>
+        <div class="area-tag">Brooklyn</div>
+        <div class="area-tag">Queens</div>
+        <div class="area-tag">Buffalo</div>
+        <div class="area-tag">Rockland County</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Key Benefits -->
+    <div class="section">
+      <div class="section-label">Key Benefits</div>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div class="benefit-text">Free Membership &mdash; No fees, dues, or payments of any kind</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div class="benefit-text">Higher Capitation Rates &mdash; More favorable payment arrangements</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          </div>
+          <div class="benefit-text">Coding Seminars &mdash; Educational sessions throughout the year</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div class="benefit-text">Monthly Meetings &mdash; Updates on advances in medicine and regulations</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Contact -->
+    <div class="section">
+      <div class="section-label">Contact</div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a5276" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-value">(646) 417-0500</div>
+          <div class="contact-label">Phone</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a5276" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-value" style="font-size:0.78rem">providerrelations@unitedipas.com</div>
+          <div class="contact-label">Email</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a5276" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-value" style="font-size:0.78rem">140 Wadsworth Ave, Suite 4<br>New York, NY 10033</div>
+          <div class="contact-label">Address</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="card-footer">
+    <div class="footer-text">Bronx United IPA, Inc. &mdash; Brand Identity System</div>
+    <div class="footer-dots">
+      <div class="footer-dot" style="background:#1a5276"></div>
+      <div class="footer-dot" style="background:#2980b9"></div>
+      <div class="footer-dot" style="background:#c9963b"></div>
+      <div class="footer-dot" style="background:#111827"></div>
+      <div class="footer-dot" style="background:#faf9f6;border:1px solid rgba(255,255,255,0.2)"></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
