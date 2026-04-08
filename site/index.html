@@ -301,24 +301,18 @@ p { max-width: 68ch; }
    TEXT MASK REVEAL
    ============================================ */
 .text-mask-section {
-  min-height: 30vh; display: flex; align-items: center; justify-content: center;
-  background: var(--dark-surface); overflow: hidden; padding: 4rem 0;
-  position: relative;
-}
-.text-mask-section::before {
-  content: ''; position: absolute; inset: 0;
-  background: url('assets/images/hero.png') center/cover no-repeat;
-  opacity: 0.25;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--light); overflow: hidden; padding: 3rem 0;
 }
 .text-mask-word {
-  font-size: clamp(5rem, 15vw, 14rem); font-weight: 800; letter-spacing: -0.04em;
-  color: var(--white); line-height: 1; position: relative; z-index: 1;
-  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
-}
-.text-mask-sub {
-  font-size: clamp(0.9rem, 2vw, 1.2rem); font-weight: 400; color: rgba(255,255,255,0.6);
-  text-align: center; margin-top: 1rem; position: relative; z-index: 1;
-  letter-spacing: 0.15em; text-transform: uppercase;
+  font-size: clamp(6rem, 18vw, 16rem); font-weight: 800; letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: transparent;
+  background: url('assets/images/hero.png') center/cover no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: brightness(1.05) contrast(1.05);
 }
 
 /* ============================================
@@ -935,10 +929,7 @@ p { max-width: 68ch; }
      3. TEXT MASK REVEAL
      ============================================ -->
 <section class="text-mask-section">
-  <div style="text-align:center;">
-    <div class="text-mask-word">UNITE</div>
-    <div class="text-mask-sub">Physicians Stronger Together</div>
-  </div>
+  <div class="text-mask-word">UNITE</div>
 </section>
 
 <!-- ============================================
