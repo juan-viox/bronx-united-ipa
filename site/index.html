@@ -401,7 +401,7 @@ p { max-width: 68ch; }
   transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
 }
 .benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
-.benefit-card-span2 { grid-column: span 2; }
+.benefit-card-full { grid-column: 1 / -1; }
 .benefit-icon {
   width: 48px; height: 48px; border-radius: 12px;
   background: rgba(var(--accent-rgb), 0.1); display: flex; align-items: center; justify-content: center;
@@ -412,7 +412,6 @@ p { max-width: 68ch; }
 .benefit-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
 @media (max-width: 768px) {
   .benefits-grid { grid-template-columns: 1fr; }
-  .benefit-card-span2 { grid-column: span 1; }
 }
 
 /* ============================================
@@ -1150,7 +1149,8 @@ p { max-width: 68ch; }
       <p>Free membership with comprehensive support for independent physicians.</p>
     </div>
     <div class="benefits-grid">
-      <div class="benefit-card-outer benefit-card-span2 stagger-item">
+      <!-- Row 1: Full-width card -->
+      <div class="benefit-card-outer benefit-card-full stagger-item">
         <div class="benefit-card">
           <div class="benefit-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke-linecap="round"/></svg>
@@ -1159,6 +1159,7 @@ p { max-width: 68ch; }
           <p>We believe in supporting physicians without financial burden. No membership fees, dues, or payments of any kind. Our experienced team works with your practice at no cost to you.</p>
         </div>
       </div>
+      <!-- Row 2: 3 equal cards -->
       <div class="benefit-card-outer stagger-item">
         <div class="benefit-card">
           <div class="benefit-icon">
@@ -1186,7 +1187,8 @@ p { max-width: 68ch; }
           <p>Better metrics in Risk Adjustment Factor and HEDIS quality reporting through our data-driven support.</p>
         </div>
       </div>
-      <div class="benefit-card-outer benefit-card-span2 stagger-item">
+      <!-- Row 3: Full-width card -->
+      <div class="benefit-card-outer benefit-card-full stagger-item">
         <div class="benefit-card">
           <div class="benefit-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1195,6 +1197,7 @@ p { max-width: 68ch; }
           <p>Access our extensive network of providers across six regions for streamlined patient referrals. Connect with specialists, labs, and facilities throughout The Bronx, Manhattan, Brooklyn, Queens, Buffalo, and Rockland County.</p>
         </div>
       </div>
+      <!-- Row 4: 3 equal cards -->
       <div class="benefit-card-outer stagger-item">
         <div class="benefit-card">
           <div class="benefit-icon">
