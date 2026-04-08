@@ -1,39 +1,52 @@
 {
   "agentId": "agent_9101knq79qnvfww8s3q8sz4nj3vp",
   "agentName": "Bronx United IPA - Membership Coordinator",
-  "knowledgeBaseId": "FKUsSPGlsUbD6WFTudeU",
-  "knowledgeBaseName": "Bronx United IPA - Complete Guide",
   "voiceId": "EXAVITQu4vr4xnSDxMaL",
   "voiceName": "Sarah - Mature, Reassuring, Confident",
   "llm": "gemini-2.5-flash",
   "language": "en",
+  "firstMessage": "Welcome to Bronx United IPA! I am your membership coordinator. I can help you learn about our physician network, membership benefits, how to join, or answer any questions about our services across New York. How can I help you today?",
+  "knowledgeBases": [
+    {"id": "FKUsSPGlsUbD6WFTudeU", "name": "Bronx United IPA - Complete Guide", "type": "text"},
+    {"id": "pZOdJm2pXLa2c61D6osd", "name": "Bronx United IPA - Full Site Content", "type": "file"},
+    {"id": "zqAbovNHuP8JX1QpLkj3", "name": "Bronx United IPA Website", "type": "url"}
+  ],
   "guardrails": {
-    "no_medical_advice": true,
-    "stay_on_topic": true,
-    "no_competitor_discussion": true,
-    "privacy_protection": true
+    "focusEnabled": true,
+    "promptInjectionProtection": true,
+    "medicalInfoGuardrail": true,
+    "profanityFilter": true,
+    "harassmentFilter": true
+  },
+  "phone": {
+    "number": "+17186827415",
+    "formatted": "(718) 682-7415",
+    "phoneId": "phnum_3401knq8c0g5eb8sbznx53vymajd",
+    "twilioSid": "PN035e3f193a24e971af77a1e17f42c0bc",
+    "assignedToAgent": true,
+    "supportsInbound": true,
+    "supportsOutbound": true,
+    "twilioWebhook": "https://api.elevenlabs.io/twilio/inbound_call",
+    "statusCallback": "https://api.elevenlabs.io/twilio/status-callback"
   },
   "widget": {
     "embedCode": "<elevenlabs-convai agent-id=\"agent_9101knq79qnvfww8s3q8sz4nj3vp\"></elevenlabs-convai>\n<script src=\"https://elevenlabs.io/convai-widget/index.js\" async type=\"text/javascript\"></script>",
-    "variant": "compact",
-    "placement": "bottom-right"
+    "colors": {"bg": "#faf9f6", "text": "#111827", "btn": "#1a5276", "btnText": "#ffffff"},
+    "micMuting": true,
+    "textInput": true,
+    "textOnly": true
   },
-  "twilioPhoneNumber": "+17186827415",
-  "twilioPhoneId": "phnum_3401knq8c0g5eb8sbznx53vymajd",
-  "twilioPhoneSid": "PN035e3f193a24e971af77a1e17f42c0bc",
-  "twilioNote": "Phone number (718) 682-7415 purchased and connected to ElevenLabs voice agent on 2026-04-08.",
   "urls": {
     "agentDashboard": "https://elevenlabs.io/app/conversational-ai/agent_9101knq79qnvfww8s3q8sz4nj3vp",
     "shareableLink": "https://elevenlabs.io/app/talk-to?agent_id=agent_9101knq79qnvfww8s3q8sz4nj3vp"
   },
-  "createdAt": "2026-04-08",
   "business": {
     "name": "Bronx United IPA, Inc.",
-    "type": "Independent Practice Association",
     "phone": "(646) 417-0500",
     "email": "providerrelations@unitedipas.com",
     "address": "140 Wadsworth Ave., Suite 4, New York, NY 10033",
     "hours": "Monday-Friday, 9 AM - 5 PM",
+    "website": "https://bronx-united-ipa.vercel.app",
     "serviceAreas": ["The Bronx", "Manhattan", "Brooklyn", "Queens", "Buffalo", "Rockland County"]
   }
 }

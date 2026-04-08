@@ -138,9 +138,8 @@ p { max-width: 68ch; }
   max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
 }
 .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
-.nav-logo svg { height: 36px; width: auto; }
-.nav-logo-text { font-weight: 700; font-size: 1.1rem; color: var(--white); transition: color 0.4s var(--spring); }
-.nav.scrolled .nav-logo-text { color: var(--dark); }
+.nav-logo img { height: 40px; width: auto; filter: brightness(0) invert(1); transition: filter 0.4s var(--spring); }
+.nav.scrolled .nav-logo img { filter: none; }
 .nav-links { display: flex; gap: 2rem; list-style: none; }
 .nav-links a {
   text-decoration: none; color: rgba(255,255,255,0.85); font-size: 0.9rem; font-weight: 500;
@@ -853,13 +852,7 @@ p { max-width: 68ch; }
 <nav class="nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
     <a href="#" class="nav-logo" aria-label="Bronx United IPA Home">
-      <svg viewBox="0 0 200 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <symbol id="client-logo">
-          <text x="0" y="28" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="currentColor" shape-rendering="geometricPrecision">BRONX</text>
-          <text x="0" y="56" font-family="Outfit, sans-serif" font-size="22" font-weight="500" fill="currentColor" opacity="0.7" shape-rendering="geometricPrecision">UNITED IPA</text>
-        </symbol>
-        <use href="#client-logo" fill="currentColor"/>
-      </svg>
+      <img src="assets/images/logo-original.png" alt="Bronx United IPA, Inc." width="140" height="45">
     </a>
     <ul class="nav-links" role="list">
       <li><a href="#about">About</a></li>
@@ -1823,14 +1816,8 @@ p { max-width: 68ch; }
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <svg viewBox="0 0 200 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:40px;" aria-label="Bronx United IPA">
-          <text x="0" y="28" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="white" shape-rendering="geometricPrecision">BRONX</text>
-          <text x="0" y="56" font-family="Outfit, sans-serif" font-size="22" font-weight="500" fill="rgba(255,255,255,0.5)" shape-rendering="geometricPrecision">UNITED IPA</text>
-        </svg>
+        <img src="assets/images/logo-original.png" alt="Bronx United IPA, Inc." style="height:48px; width:auto; filter:brightness(0) invert(1); opacity:0.9;" loading="lazy">
         <p>An independent practice association created by physicians in private practice to represent, advance, and promote their professional and economic interests.</p>
-        <div style="margin-top:1rem;">
-          <img src="assets/images/logo-original.png" alt="Bronx United IPA Logo" loading="lazy" style="height:48px; width:auto; opacity:0.7; border-radius:8px;">
-        </div>
       </div>
       <div class="footer-col">
         <h4>Navigation</h4>
