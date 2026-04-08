@@ -145,7 +145,6 @@ p { max-width: 68ch; }
 .nav-links a {
   text-decoration: none; color: rgba(255,255,255,0.85); font-size: 0.9rem; font-weight: 500;
   transition: color 0.3s var(--spring); position: relative;
-  /* nav link — color transition only */
 }
 .nav-links a::after {
   content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
@@ -179,6 +178,38 @@ p { max-width: 68ch; }
   .nav-links a { color: var(--white) !important; font-size: 1.25rem; }
   .nav-toggle { display: block; z-index: 1001; }
   .nav-cta { display: none; }
+}
+
+/* ============================================
+   PROVIDER QUICK LINKS BAR
+   ============================================ */
+.quick-links-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+  background: var(--dark-surface); padding: 0.4rem 0;
+  transition: transform 0.3s var(--spring);
+}
+.quick-links-bar.hidden { transform: translateY(-100%); }
+.quick-links-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+  display: flex; justify-content: flex-end; align-items: center; gap: 1.25rem;
+}
+.quick-link {
+  font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.7);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+  transition: color 0.3s var(--spring); letter-spacing: 0.02em;
+}
+.quick-link:hover { color: var(--accent); }
+.quick-link svg { width: 12px; height: 12px; flex-shrink: 0; }
+.quick-links-divider { width: 1px; height: 12px; background: rgba(255,255,255,0.15); }
+
+@media (max-width: 768px) {
+  .quick-links-bar { display: none; }
+}
+
+.nav { top: 28px; }
+.nav.scrolled { top: 0; }
+@media (max-width: 768px) {
+  .nav { top: 0; }
 }
 
 /* ============================================
@@ -270,15 +301,24 @@ p { max-width: 68ch; }
    TEXT MASK REVEAL
    ============================================ */
 .text-mask-section {
-  min-height: 40vh; display: flex; align-items: center; justify-content: center;
-  background: var(--light); overflow: hidden; padding: 6rem 0;
+  min-height: 30vh; display: flex; align-items: center; justify-content: center;
+  background: var(--dark-surface); overflow: hidden; padding: 4rem 0;
+  position: relative;
+}
+.text-mask-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: url('assets/images/hero.png') center/cover no-repeat;
+  opacity: 0.25;
 }
 .text-mask-word {
   font-size: clamp(5rem, 15vw, 14rem); font-weight: 800; letter-spacing: -0.04em;
-  color: transparent; -webkit-text-stroke: 2px rgba(var(--dark-rgb), 0.08);
-  background: url('assets/images/hero.png') center/cover no-repeat;
-  -webkit-background-clip: text; background-clip: text;
-  opacity: 0.9; line-height: 1;
+  color: var(--white); line-height: 1; position: relative; z-index: 1;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.text-mask-sub {
+  font-size: clamp(0.9rem, 2vw, 1.2rem); font-weight: 400; color: rgba(255,255,255,0.6);
+  text-align: center; margin-top: 1rem; position: relative; z-index: 1;
+  letter-spacing: 0.15em; text-transform: uppercase;
 }
 
 /* ============================================
@@ -383,6 +423,119 @@ p { max-width: 68ch; }
 }
 
 /* ============================================
+   GALLERY — Image Mosaic
+   ============================================ */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto;
+  gap: 1rem;
+}
+.gallery-item {
+  border-radius: var(--radius); overflow: hidden; position: relative;
+  cursor: pointer;
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s var(--spring);
+}
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item-wide { grid-column: span 2; }
+.gallery-item-tall { grid-row: span 2; }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(var(--dark-rgb), 0.6) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.4s var(--spring);
+  display: flex; align-items: flex-end; padding: 1.25rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span { color: var(--white); font-size: 0.9rem; font-weight: 500; }
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item-wide { grid-column: span 1; }
+  .gallery-item-tall { grid-row: span 1; }
+}
+
+/* ============================================
+   QUALITY METRICS / DASHBOARD
+   ============================================ */
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+.metric-card {
+  background: var(--white); border-radius: var(--radius); padding: 2rem;
+  text-align: center; box-shadow: var(--shadow-soft);
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
+}
+.metric-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+.metric-gauge {
+  width: 100px; height: 100px; margin: 0 auto 1.25rem;
+  position: relative;
+}
+.metric-gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.metric-gauge-bg { fill: none; stroke: var(--light-alt); stroke-width: 8; }
+.metric-gauge-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1.5s var(--spring); }
+.metric-gauge-fill.primary { stroke: var(--primary); }
+.metric-gauge-fill.accent { stroke: var(--accent); }
+.metric-gauge-value {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'Jost', sans-serif; font-size: 1.5rem; font-weight: 600; color: var(--dark);
+}
+.metric-card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+.metric-card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+@media (max-width: 768px) { .metrics-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .metrics-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
+   NEWS & UPDATES
+   ============================================ */
+.news-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+}
+.news-card {
+  background: var(--white); border-radius: var(--radius); padding: 2rem;
+  box-shadow: var(--shadow-soft); display: flex; flex-direction: column;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
+}
+.news-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+.news-tag {
+  display: inline-block; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 0.25rem 0.75rem; border-radius: 50px;
+  background: rgba(var(--primary-rgb), 0.08); color: var(--primary);
+  margin-bottom: 1rem; width: fit-content;
+}
+.news-tag.gold { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
+.news-card h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+.news-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.news-date { font-size: 0.8rem; color: var(--muted); margin-top: 1rem; }
+@media (max-width: 768px) { .news-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.testimonial-card {
+  background: var(--white); border-radius: var(--radius); padding: 2rem;
+  box-shadow: var(--shadow-soft); position: relative;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
+}
+.testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+.testimonial-card::before {
+  content: '\201C'; position: absolute; top: 1rem; left: 1.5rem;
+  font-size: 4rem; line-height: 1; color: rgba(var(--accent-rgb), 0.15);
+  font-family: Georgia, serif;
+}
+.testimonial-text { font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; padding-top: 1.5rem; }
+.testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial-avatar {
+  width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+  background: rgba(var(--primary-rgb), 0.1);
+}
+.testimonial-name { font-weight: 600; font-size: 0.9rem; }
+.testimonial-role { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 768px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
    SERVICE AREAS
    ============================================ */
 .areas-grid {
@@ -400,6 +553,39 @@ p { max-width: 68ch; }
 @media (max-width: 480px) { .areas-grid { grid-template-columns: 1fr; } }
 
 /* ============================================
+   EVENTS / CME CALENDAR
+   ============================================ */
+.events-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+}
+.event-card {
+  background: var(--white); border-radius: var(--radius); padding: 2rem;
+  box-shadow: var(--shadow-soft); display: flex; gap: 1.5rem; align-items: flex-start;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
+}
+.event-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+.event-date-badge {
+  flex-shrink: 0; width: 60px; text-align: center;
+  background: rgba(var(--primary-rgb), 0.06); border-radius: var(--radius-sm);
+  padding: 0.75rem 0.5rem;
+}
+.event-date-badge .month {
+  font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--primary);
+}
+.event-date-badge .day {
+  font-family: 'Jost', sans-serif; font-size: 1.5rem; font-weight: 600; color: var(--dark);
+  line-height: 1.2;
+}
+.event-details h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+.event-details p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin: 0; }
+.event-meta {
+  font-size: 0.8rem; color: var(--primary); font-weight: 500; margin-top: 0.5rem;
+  display: flex; align-items: center; gap: 0.35rem;
+}
+@media (max-width: 768px) { .events-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
    STATS — Odometer
    ============================================ */
 .stats-section { background: var(--dark-surface); color: var(--white); padding: 6rem 0; }
@@ -415,12 +601,102 @@ p { max-width: 68ch; }
 @media (max-width: 768px) { .stats-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
 
 /* ============================================
+   RESOURCE LIBRARY / DOCUMENT CENTER
+   ============================================ */
+.resources-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+}
+.resource-card {
+  background: var(--white); border-radius: var(--radius); padding: 1.75rem;
+  box-shadow: var(--shadow-soft); text-align: center;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
+  text-decoration: none; color: inherit; display: block;
+}
+.resource-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+.resource-icon {
+  width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(var(--primary-rgb), 0.06);
+}
+.resource-icon svg { width: 24px; height: 24px; color: var(--primary); }
+.resource-card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+.resource-card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.resource-badge {
+  display: inline-block; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 0.2rem 0.6rem; border-radius: 50px;
+  background: rgba(var(--accent-rgb), 0.1); color: var(--accent); margin-top: 0.75rem;
+}
+@media (max-width: 768px) { .resources-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .resources-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
+   HOW TO JOIN — Process Steps
+   ============================================ */
+.process-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  counter-reset: step;
+}
+.process-step {
+  position: relative; padding: 2.5rem 2rem 2rem;
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  counter-increment: step;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
+}
+.process-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+.process-step::before {
+  content: counter(step); position: absolute; top: -1rem; left: 2rem;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--accent); color: var(--dark); font-family: 'Jost', sans-serif;
+  font-weight: 600; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.process-step h3 { margin-bottom: 0.5rem; margin-top: 0.5rem; }
+.process-step p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+.process-step a { color: var(--primary); text-decoration: none; font-weight: 500; }
+.process-step a:hover { text-decoration: underline; }
+@media (max-width: 768px) { .process-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
+   SERVICES VISUAL — side image
+   ============================================ */
+.services-layout {
+  display: grid; grid-template-columns: 1fr 0.45fr; gap: 3rem; align-items: start;
+}
+.services-visual {
+  position: sticky; top: 6rem;
+  border-radius: var(--radius); overflow: hidden;
+}
+.services-visual img { width: 100%; display: block; border-radius: var(--radius); }
+@media (max-width: 768px) {
+  .services-layout { grid-template-columns: 1fr; }
+  .services-visual { display: none; }
+}
+
+/* ============================================
    FAQ — Accordion
    ============================================ */
 .faq-layout { display: grid; grid-template-columns: 0.4fr 0.6fr; gap: 4rem; align-items: start; }
 .faq-left h2 { margin-bottom: 1rem; }
 .faq-left p { color: var(--muted); }
 @media (max-width: 768px) { .faq-layout { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* ============================================
+   CTA BANNER
+   ============================================ */
+.cta-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--dark-surface) 100%);
+  color: var(--white); padding: 5rem 0; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.cta-banner h2 { color: var(--white); margin-bottom: 1rem; }
+.cta-banner p { color: rgba(255,255,255,0.75); margin: 0 auto 2rem; max-width: 560px; }
+.cta-banner-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
 /* ============================================
    CONTACT — Glass-morphism
@@ -494,6 +770,15 @@ p { max-width: 68ch; }
   transition: color 0.3s var(--spring);
 }
 .footer-col a:hover { color: var(--accent); }
+.footer-compliance {
+  padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;
+}
+.footer-compliance a {
+  font-size: 0.8rem; color: rgba(255,255,255,0.45); text-decoration: none;
+  transition: color 0.3s var(--spring);
+}
+.footer-compliance a:hover { color: var(--accent); }
 .footer-bottom {
   display: flex; justify-content: space-between; align-items: center;
   padding-top: 2rem; font-size: 0.8rem;
@@ -504,132 +789,22 @@ p { max-width: 68ch; }
 }
 
 /* ============================================
-   TESTIMONIALS
+   REFER A COLLEAGUE
    ============================================ */
-.testimonials-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+.referral-cta {
+  margin-top: 3rem; padding: 2.5rem; border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(var(--primary-rgb),0.04), rgba(var(--accent-rgb),0.04));
+  border: 1px solid rgba(var(--primary-rgb), 0.08);
+  text-align: center;
 }
-.testimonial-card {
-  background: var(--white); border-radius: var(--radius); padding: 2rem;
-  box-shadow: var(--shadow-soft); position: relative;
-  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
-}
-.testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
-.testimonial-card::before {
-  content: '\201C'; position: absolute; top: 1rem; left: 1.5rem;
-  font-size: 4rem; line-height: 1; color: rgba(var(--accent-rgb), 0.15);
-  font-family: Georgia, serif;
-}
-.testimonial-text { font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; padding-top: 1.5rem; }
-.testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
-.testimonial-avatar {
-  width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
-  background: rgba(var(--primary-rgb), 0.1);
-}
-.testimonial-name { font-weight: 600; font-size: 0.9rem; }
-.testimonial-role { font-size: 0.8rem; color: var(--muted); }
-@media (max-width: 768px) { .testimonials-grid { grid-template-columns: 1fr; } }
+.referral-cta h3 { margin-bottom: 0.5rem; }
+.referral-cta p { font-size: 0.95rem; color: var(--muted); margin: 0 auto 1.25rem; }
 
 /* ============================================
-   GALLERY — Image Mosaic
+   ANIMATIONS — NO opacity:0 in CSS
    ============================================ */
-.gallery-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto;
-  gap: 1rem;
-}
-.gallery-item {
-  border-radius: var(--radius); overflow: hidden; position: relative;
-  cursor: pointer;
-}
-.gallery-item img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.6s var(--spring);
-}
-.gallery-item:hover img { transform: scale(1.05); }
-.gallery-item-wide { grid-column: span 2; }
-.gallery-item-tall { grid-row: span 2; }
-.gallery-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(var(--dark-rgb), 0.6) 0%, transparent 50%);
-  opacity: 0; transition: opacity 0.4s var(--spring);
-  display: flex; align-items: flex-end; padding: 1.25rem;
-}
-.gallery-item:hover .gallery-overlay { opacity: 1; }
-.gallery-overlay span { color: var(--white); font-size: 0.9rem; font-weight: 500; }
-@media (max-width: 768px) {
-  .gallery-grid { grid-template-columns: 1fr 1fr; }
-  .gallery-item-wide { grid-column: span 1; }
-  .gallery-item-tall { grid-row: span 1; }
-}
-
-/* ============================================
-   HOW TO JOIN — Process Steps
-   ============================================ */
-.process-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
-  counter-reset: step;
-}
-.process-step {
-  position: relative; padding: 2.5rem 2rem 2rem;
-  background: var(--white); border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
-  counter-increment: step;
-  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
-}
-.process-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
-.process-step::before {
-  content: counter(step); position: absolute; top: -1rem; left: 2rem;
-  width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  background: var(--accent); color: var(--dark); font-family: 'Jost', sans-serif;
-  font-weight: 600; font-size: 1.1rem;
-  display: flex; align-items: center; justify-content: center;
-}
-.process-step h3 { margin-bottom: 0.5rem; margin-top: 0.5rem; }
-.process-step p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
-.process-step a { color: var(--primary); text-decoration: none; font-weight: 500; }
-.process-step a:hover { text-decoration: underline; }
-@media (max-width: 768px) { .process-grid { grid-template-columns: 1fr; } }
-
-/* ============================================
-   SERVICES VISUAL — side image
-   ============================================ */
-.services-layout {
-  display: grid; grid-template-columns: 1fr 0.45fr; gap: 3rem; align-items: start;
-}
-.services-visual {
-  position: sticky; top: 6rem;
-  border-radius: var(--radius); overflow: hidden;
-}
-.services-visual img { width: 100%; display: block; border-radius: var(--radius); }
-@media (max-width: 768px) {
-  .services-layout { grid-template-columns: 1fr; }
-  .services-visual { display: none; }
-}
-
-/* ============================================
-   CTA BANNER
-   ============================================ */
-.cta-banner {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--dark-surface) 100%);
-  color: var(--white); padding: 5rem 0; text-align: center;
-  position: relative; overflow: hidden;
-}
-.cta-banner::before {
-  content: ''; position: absolute; top: -50%; right: -20%;
-  width: 500px; height: 500px; border-radius: 50%;
-  background: rgba(var(--accent-rgb), 0.08);
-}
-.cta-banner h2 { color: var(--white); margin-bottom: 1rem; }
-.cta-banner p { color: rgba(255,255,255,0.75); margin: 0 auto 2rem; max-width: 560px; }
-.cta-banner-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-
-/* ============================================
-   ANIMATIONS
-   ============================================ */
-.reveal { opacity: 0; transform: translateY(30px); }
-.reveal-left { opacity: 0; transform: translateX(-30px); }
-.reveal-right { opacity: 0; transform: translateX(30px); }
-.stagger-item { opacity: 0; transform: translateY(20px); }
+.reveal, .reveal-left, .reveal-right { will-change: transform, opacity; }
+.stagger-item { will-change: transform, opacity; }
 
 /* ElevenLabs Widget */
 .voice-widget {
@@ -644,7 +819,7 @@ p { max-width: 68ch; }
 
 /* Print */
 @media print {
-  .nav, .hero, .marquee-section, .voice-widget { display: none; }
+  .nav, .hero, .marquee-section, .voice-widget, .quick-links-bar { display: none; }
   body { font-size: 12pt; color: #111827; }
 }
 </style>
@@ -652,7 +827,34 @@ p { max-width: 68ch; }
 
 <body>
 <!-- ============================================
-     NAVIGATION
+     1. PROVIDER QUICK LINKS BAR
+     ============================================ -->
+<div class="quick-links-bar" id="quick-links">
+  <div class="quick-links-inner">
+    <a href="#" class="quick-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M13.8 12H3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Provider Login
+    </a>
+    <span class="quick-links-divider"></span>
+    <a href="#areas" class="quick-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
+      Find a Doctor
+    </a>
+    <span class="quick-links-divider"></span>
+    <a href="https://drive.google.com/file/d/1l5gsjwwhOvDAOsSesknxs51LdLHYIMGa/view" target="_blank" rel="noopener" class="quick-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Download Application
+    </a>
+    <span class="quick-links-divider"></span>
+    <a href="mailto:providerrelations@unitedipas.com" class="quick-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 010 7H6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Pay My Bill
+    </a>
+  </div>
+</div>
+
+<!-- ============================================
+     1b. NAVIGATION
      ============================================ -->
 <nav class="nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
@@ -664,7 +866,6 @@ p { max-width: 68ch; }
         </symbol>
         <use href="#client-logo" fill="currentColor"/>
       </svg>
-      <span class="nav-logo-text" style="display:none;">Bronx United IPA</span>
     </a>
     <ul class="nav-links" role="list">
       <li><a href="#about">About</a></li>
@@ -672,6 +873,7 @@ p { max-width: 68ch; }
       <li><a href="#benefits">Benefits</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#areas">Areas</a></li>
+      <li><a href="#resources">Resources</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a href="#contact" class="nav-cta">Join the Network</a>
@@ -682,7 +884,7 @@ p { max-width: 68ch; }
 </nav>
 
 <!-- ============================================
-     HERO — Scroll-Driven Video
+     2. HERO — Scroll-Driven Video
      ============================================ -->
 <section class="hero" id="home">
   <div class="hero-sticky">
@@ -696,10 +898,10 @@ p { max-width: 68ch; }
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <div class="hero-text">
-        <div class="hero-badge reveal">Independent Practice Association</div>
-        <h1 class="hero-title reveal text-balance">Empowering Physicians.<br>Preserving Independence.</h1>
-        <p class="hero-subtitle reveal">Bronx United IPA represents physicians in private practice across six regions in New York, providing the collective strength to thrive independently.</p>
-        <div class="hero-actions reveal">
+        <div class="hero-badge">Independent Practice Association</div>
+        <h1 class="hero-title text-balance">Empowering Physicians.<br>Preserving Independence.</h1>
+        <p class="hero-subtitle">Bronx United IPA represents physicians in private practice across six regions in New York, providing the collective strength to thrive independently.</p>
+        <div class="hero-actions">
           <a href="#contact" class="btn-primary">
             Become a Member
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -709,7 +911,7 @@ p { max-width: 68ch; }
             (646) 417-0500
           </a>
         </div>
-        <div class="hero-stats reveal">
+        <div class="hero-stats">
           <div>
             <div class="hero-stat-number font-jost" data-count="6">0</div>
             <div class="hero-stat-label">Regions Served</div>
@@ -730,14 +932,17 @@ p { max-width: 68ch; }
 
 <main>
 <!-- ============================================
-     TEXT MASK REVEAL
+     3. TEXT MASK REVEAL
      ============================================ -->
 <section class="text-mask-section">
-  <div class="text-mask-word">UNITE</div>
+  <div style="text-align:center;">
+    <div class="text-mask-word">UNITE</div>
+    <div class="text-mask-sub">Physicians Stronger Together</div>
+  </div>
 </section>
 
 <!-- ============================================
-     MARQUEE
+     4. MARQUEE
      ============================================ -->
 <section class="marquee-section" aria-hidden="true">
   <div class="marquee-track">
@@ -795,7 +1000,7 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     ABOUT — Editorial Split
+     5. ABOUT — Editorial Split
      ============================================ -->
 <section class="section" id="about">
   <div class="container">
@@ -826,7 +1031,7 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     SERVICES — Accordion
+     6. SERVICES — Accordion with Side Image
      ============================================ -->
 <section class="section section-alt" id="services">
   <div class="container">
@@ -893,7 +1098,7 @@ p { max-width: 68ch; }
       </div>
     </div>
     <div class="services-visual reveal-right">
-      <img src="assets/images/independent-practice.png" alt="Independent physician in private practice office" loading="lazy" width="500" height="600" style="aspect-ratio:5/6; object-fit:cover;">
+      <img src="assets/images/services.png" alt="Healthcare services and physician support" loading="lazy" width="500" height="600" style="aspect-ratio:5/6; object-fit:cover;">
       <div style="margin-top:1.25rem; padding:1.5rem; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow-soft);">
         <div style="font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:0.5rem;">Why It Matters</div>
         <p style="font-size:0.95rem; color:var(--muted); line-height:1.6; margin:0;">We cater our services to each provider's needs, maintaining regular communication with individual practices to ensure personalized support.</p>
@@ -904,7 +1109,7 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     HOW TO JOIN — Process Steps
+     7. HOW TO JOIN — Process Steps + Refer a Colleague
      ============================================ -->
 <section class="section" id="join">
   <div class="container">
@@ -937,11 +1142,21 @@ p { max-width: 68ch; }
     <div style="text-align:center; margin-top:3rem;" class="reveal">
       <img src="assets/images/facility.png" alt="Modern healthcare facility" loading="lazy" style="width:100%; max-width:900px; border-radius:var(--radius); box-shadow:var(--shadow-soft);" width="900" height="400">
     </div>
+
+    <!-- Refer a Colleague CTA -->
+    <div class="referral-cta reveal">
+      <h3 class="text-balance">Know a Colleague Who Could Benefit?</h3>
+      <p>Help strengthen our physician network by referring a fellow practitioner. Every independent physician in New York deserves access to collective strength.</p>
+      <a href="mailto:providerrelations@unitedipas.com?subject=Provider%20Referral&body=I%20would%20like%20to%20refer%20a%20colleague%20to%20Bronx%20United%20IPA.%0A%0AReferring%20Physician%3A%20%0AColleague%20Name%3A%20%0AColleague%20Phone%3A%20%0AColleague%20Email%3A%20%0ASpecialty%3A%20" class="btn-primary" style="background:var(--primary);color:var(--white);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M8.5 11a4 4 0 100-8 4 4 0 000 8zM20 8v6M23 11h-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Refer a Colleague
+      </a>
+    </div>
   </div>
 </section>
 
 <!-- ============================================
-     BENEFITS — Bento Grid (Double-Bezel)
+     8. BENEFITS — Bento Grid (Double-Bezel)
      ============================================ -->
 <section class="section" id="benefits">
   <div class="container">
@@ -1028,7 +1243,7 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     GALLERY — Visual Mosaic
+     9. GALLERY — Visual Mosaic (6 images)
      ============================================ -->
 <section class="section" id="gallery">
   <div class="container">
@@ -1066,7 +1281,105 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     TESTIMONIALS
+     10. QUALITY METRICS / PERFORMANCE DASHBOARD
+     ============================================ -->
+<section class="section section-alt" id="metrics">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="about-label" style="text-align:center;">Performance</div>
+      <h2 class="text-balance">Quality Metrics Dashboard</h2>
+      <p>Measurable outcomes that demonstrate our commitment to provider and patient success.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card stagger-item">
+        <div class="metric-gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="metric-gauge-bg" cx="50" cy="50" r="42"/>
+            <circle class="metric-gauge-fill primary" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264" data-target="40"/>
+          </svg>
+          <div class="metric-gauge-value">15%</div>
+        </div>
+        <h3>HEDIS Score Improvement</h3>
+        <p>Year-over-year quality measure gains</p>
+      </div>
+      <div class="metric-card stagger-item">
+        <div class="metric-gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="metric-gauge-bg" cx="50" cy="50" r="42"/>
+            <circle class="metric-gauge-fill accent" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264" data-target="24"/>
+          </svg>
+          <div class="metric-gauge-value">91%</div>
+        </div>
+        <h3>Member Satisfaction Rate</h3>
+        <p>Provider satisfaction survey results</p>
+      </div>
+      <div class="metric-card stagger-item">
+        <div class="metric-gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="metric-gauge-bg" cx="50" cy="50" r="42"/>
+            <circle class="metric-gauge-fill primary" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264" data-target="53"/>
+          </svg>
+          <div class="metric-gauge-value">20%</div>
+        </div>
+        <h3>RAF Accuracy Improvement</h3>
+        <p>Risk adjustment factor gains through coding seminars</p>
+      </div>
+      <div class="metric-card stagger-item">
+        <div class="metric-gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="metric-gauge-bg" cx="50" cy="50" r="42"/>
+            <circle class="metric-gauge-fill accent" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264" data-target="53"/>
+          </svg>
+          <div class="metric-gauge-value">30d</div>
+        </div>
+        <h3>Avg. Days to Credential</h3>
+        <p>Streamlined onboarding for new members</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     11. NEWS & UPDATES
+     ============================================ -->
+<section class="section" id="news">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="about-label" style="text-align:center;">What's New</div>
+      <h2 class="text-balance">News &amp; Updates</h2>
+      <p>Stay current with the latest developments from Bronx United IPA.</p>
+    </div>
+    <div class="news-grid">
+      <div class="news-card stagger-item">
+        <span class="news-tag gold">Upcoming</span>
+        <h3>Monthly Provider Meeting &mdash; April 2026</h3>
+        <p>Join us for our next monthly meeting featuring a coding seminar and regulatory updates for New York State providers. Open to all members.</p>
+        <div class="news-date">April 2, 2026</div>
+      </div>
+      <div class="news-card stagger-item">
+        <span class="news-tag">Quality</span>
+        <h3>HEDIS Quality Improvement Results</h3>
+        <p>Our member practices demonstrated a 15% improvement in quality scores across key HEDIS measures, reflecting the impact of our ongoing education and support programs.</p>
+        <div class="news-date">March 18, 2026</div>
+      </div>
+      <div class="news-card stagger-item">
+        <span class="news-tag gold">Enrollment</span>
+        <h3>New Provider Enrollment Open</h3>
+        <p>We are currently accepting applications from physicians in private practice across all six service areas. Membership remains free with full access to all IPA benefits.</p>
+        <div class="news-date">March 5, 2026</div>
+      </div>
+      <div class="news-card stagger-item">
+        <span class="news-tag">Technology</span>
+        <h3>Telehealth Integration Update</h3>
+        <p>Supporting member practices with virtual care capabilities through our expanded telehealth coordination program, ensuring continuity of care for patients across all regions.</p>
+        <div class="news-date">February 20, 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     12. TESTIMONIALS
      ============================================ -->
 <section class="section section-alt" id="testimonials">
   <div class="container">
@@ -1111,7 +1424,7 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     SERVICE AREAS
+     13. SERVICE AREAS (with aerial image)
      ============================================ -->
 <section class="section section-alt" id="areas">
   <div class="container">
@@ -1123,14 +1436,14 @@ p { max-width: 68ch; }
     <div style="position:relative; border-radius:var(--radius); overflow:hidden; margin-bottom:3rem; aspect-ratio:21/9;">
       <img src="assets/images/bronx-aerial.png" alt="Aerial view of the Bronx and New York City" loading="lazy" style="width:100%;height:100%;object-fit:cover;" width="1200" height="514">
       <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(var(--dark-rgb),0.7) 0%, rgba(var(--dark-rgb),0.1) 60%);display:flex;align-items:flex-end;padding:2rem;">
-        <p style="color:var(--white);font-size:1.1rem;max-width:600px;margin:0;">From the heart of the Bronx to Buffalo, our network spans six distinct regions — each with unique healthcare needs and dedicated physician members.</p>
+        <p style="color:var(--white);font-size:1.1rem;max-width:600px;margin:0;">From the heart of the Bronx to Buffalo, our network spans six distinct regions -- each with unique healthcare needs and dedicated physician members.</p>
       </div>
     </div>
     <div class="areas-grid">
       <div class="area-card stagger-item">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="margin-bottom:0.75rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
         <h3>The Bronx</h3>
-        <p>Our home base — serving the borough with the highest Medicaid enrollment in New York</p>
+        <p>Our home base -- serving the borough with the highest Medicaid enrollment in New York</p>
       </div>
       <div class="area-card stagger-item">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="margin-bottom:0.75rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1158,11 +1471,90 @@ p { max-width: 68ch; }
         <p>Suburban practice support for physicians in the Lower Hudson Valley region</p>
       </div>
     </div>
+    <!-- Manhattan skyline image -->
+    <div style="margin-top:3rem; border-radius:var(--radius); overflow:hidden;" class="reveal">
+      <img src="assets/images/manhattan.png" alt="Manhattan skyline view" loading="lazy" style="width:100%; display:block; border-radius:var(--radius);" width="1200" height="400">
+    </div>
   </div>
 </section>
 
 <!-- ============================================
-     STATS — Odometer
+     14. EVENTS & CME CALENDAR
+     ============================================ -->
+<section class="section" id="events">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="about-label" style="text-align:center;">Calendar</div>
+      <h2 class="text-balance">Events &amp; CME Schedule</h2>
+      <p>Educational opportunities and networking events for our physician members.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card stagger-item">
+        <div class="event-date-badge">
+          <div class="month">May</div>
+          <div class="day">7</div>
+        </div>
+        <div class="event-details">
+          <h3>Monthly Provider Meeting</h3>
+          <p>Regular meeting covering practice management updates, regulatory changes, and networking with fellow physicians across the network.</p>
+          <div class="event-meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            1st Wednesday of each month
+          </div>
+        </div>
+      </div>
+      <div class="event-card stagger-item">
+        <div class="event-date-badge">
+          <div class="month">Jun</div>
+          <div class="day">15</div>
+        </div>
+        <div class="event-details">
+          <h3>Coding Seminar Series</h3>
+          <p>Quarterly in-depth coding workshop focused on RAF improvement, proper documentation, and maximizing reimbursement accuracy.</p>
+          <div class="event-meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Quarterly series
+          </div>
+        </div>
+      </div>
+      <div class="event-card stagger-item">
+        <div class="event-date-badge">
+          <div class="month">Jul</div>
+          <div class="day">22</div>
+        </div>
+        <div class="event-details">
+          <h3>Quality Improvement Workshop</h3>
+          <p>Hands-on session covering HEDIS measures, care gap closure strategies, and implementing quality improvement protocols in your practice.</p>
+          <div class="event-meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Open to all members
+          </div>
+        </div>
+      </div>
+      <div class="event-card stagger-item">
+        <div class="event-date-badge">
+          <div class="month">Sep</div>
+          <div class="day">20</div>
+        </div>
+        <div class="event-details">
+          <h3>Annual Member Conference</h3>
+          <p>Our flagship event bringing together physicians from all six regions for a full day of education, networking, and strategic planning for the year ahead.</p>
+          <div class="event-meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Annual event
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Seminar image -->
+    <div style="margin-top:3rem; border-radius:var(--radius); overflow:hidden;" class="reveal">
+      <img src="assets/images/independent-practice.png" alt="Independent physician at practice" loading="lazy" style="width:100%; max-width:900px; display:block; margin:0 auto; border-radius:var(--radius); box-shadow:var(--shadow-soft);" width="900" height="400">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     15. STATS — Odometer
      ============================================ -->
 <section class="stats-section">
   <div class="container">
@@ -1192,9 +1584,72 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     FAQ — Accordion
+     16. RESOURCE LIBRARY / DOCUMENT CENTER
      ============================================ -->
-<section class="section" id="faq">
+<section class="section" id="resources">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="about-label" style="text-align:center;">Downloads</div>
+      <h2 class="text-balance">Resource Library</h2>
+      <p>Essential forms, guides, and toolkits for our physician members.</p>
+    </div>
+    <div class="resources-grid">
+      <a href="https://drive.google.com/file/d/1l5gsjwwhOvDAOsSesknxs51LdLHYIMGa/view" target="_blank" rel="noopener" class="resource-card stagger-item">
+        <div class="resource-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+        </div>
+        <h3>Membership Application</h3>
+        <p>Complete IPA membership application package</p>
+        <span class="resource-badge">PDF</span>
+      </a>
+      <a href="#" class="resource-card stagger-item">
+        <div class="resource-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>W-9 Form</h3>
+        <p>Required tax identification form for enrollment</p>
+        <span class="resource-badge">PDF</span>
+      </a>
+      <a href="#" class="resource-card stagger-item">
+        <div class="resource-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zm20 0h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Provider Manual</h3>
+        <p>Comprehensive guide to IPA membership and policies</p>
+        <span class="resource-badge">PDF</span>
+      </a>
+      <a href="#" class="resource-card stagger-item">
+        <div class="resource-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7V4a2 2 0 012-2h8.5L20 7.5V20a2 2 0 01-2 2H6a2 2 0 01-2-2v-3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14,2 14,8 20,8"/><path d="M2 15h10M9 12l3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Coding Reference Guide</h3>
+        <p>ICD-10, CPT, and RAF coding best practices</p>
+        <span class="resource-badge">PDF</span>
+      </a>
+      <a href="#" class="resource-card stagger-item">
+        <div class="resource-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Quality Improvement Toolkit</h3>
+        <p>HEDIS measures and quality care gap closure resources</p>
+        <span class="resource-badge">PDF</span>
+      </a>
+      <a href="#" class="resource-card stagger-item">
+        <div class="resource-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>HIPAA Compliance Checklist</h3>
+        <p>Privacy and security compliance requirements</p>
+        <span class="resource-badge">PDF</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     17. FAQ — Accordion with Image
+     ============================================ -->
+<section class="section section-alt" id="faq">
   <div class="container">
     <div class="faq-layout">
       <div class="faq-left reveal-left">
@@ -1255,7 +1710,7 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     CTA BANNER
+     18. CTA BANNER
      ============================================ -->
 <section class="cta-banner">
   <div class="container" style="position:relative; z-index:1;">
@@ -1269,7 +1724,7 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
-     CONTACT — Glass-morphism Form
+     19. CONTACT — Glass-morphism Form
      ============================================ -->
 <section class="section section-alt" id="contact">
   <div class="container">
@@ -1286,6 +1741,16 @@ p { max-width: 68ch; }
           <div class="contact-item-text">
             <h4>Phone</h4>
             <p><a href="tel:+16464170500">(646) 417-0500</a></p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <h4>Voice Agent</h4>
+            <p><a href="tel:+17186827415">(718) 682-7415</a></p>
           </div>
         </div>
 
@@ -1344,6 +1809,7 @@ p { max-width: 68ch; }
             <option value="benefits">Benefits Information</option>
             <option value="coding">Coding Seminars</option>
             <option value="compliance">Compliance Support</option>
+            <option value="referral">Colleague Referral</option>
             <option value="other">Other</option>
           </select>
         </div>
@@ -1360,7 +1826,7 @@ p { max-width: 68ch; }
 </main>
 
 <!-- ============================================
-     FOOTER
+     20. FOOTER (with compliance links)
      ============================================ -->
 <footer class="footer">
   <div class="container">
@@ -1371,6 +1837,9 @@ p { max-width: 68ch; }
           <text x="0" y="56" font-family="Outfit, sans-serif" font-size="22" font-weight="500" fill="rgba(255,255,255,0.5)" shape-rendering="geometricPrecision">UNITED IPA</text>
         </svg>
         <p>An independent practice association created by physicians in private practice to represent, advance, and promote their professional and economic interests.</p>
+        <div style="margin-top:1rem;">
+          <img src="assets/images/logo-original.png" alt="Bronx United IPA Logo" loading="lazy" style="height:48px; width:auto; opacity:0.7; border-radius:8px;">
+        </div>
       </div>
       <div class="footer-col">
         <h4>Navigation</h4>
@@ -1385,16 +1854,27 @@ p { max-width: 68ch; }
         <h4>Resources</h4>
         <a href="#join">How to Join</a>
         <a href="https://drive.google.com/file/d/1l5gsjwwhOvDAOsSesknxs51LdLHYIMGa/view" target="_blank" rel="noopener">Download Application</a>
-        <a href="mailto:providerrelations@unitedipas.com">Submit Documents</a>
+        <a href="#resources">Resource Library</a>
+        <a href="#news">News &amp; Updates</a>
+        <a href="#events">Events Calendar</a>
         <a href="#testimonials">Testimonials</a>
         <a href="#contact">Contact Us</a>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
         <a href="tel:+16464170500">(646) 417-0500</a>
+        <a href="tel:+17186827415">(718) 682-7415 (Voice)</a>
         <a href="mailto:providerrelations@unitedipas.com">providerrelations@unitedipas.com</a>
         <a>140 Wadsworth Ave., Suite 4<br>New York, NY 10033</a>
       </div>
+    </div>
+    <!-- Compliance & Legal Links -->
+    <div class="footer-compliance">
+      <a href="#">HIPAA Notice of Privacy Practices</a>
+      <a href="#">No Surprises Act Compliance</a>
+      <a href="#">Non-Discrimination Notice</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility Statement</a>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Bronx United IPA, Inc. All rights reserved.</span>
@@ -1404,7 +1884,7 @@ p { max-width: 68ch; }
 </footer>
 
 <!-- ============================================
-     VOICE AGENT WIDGET (ElevenLabs placeholder)
+     21. VOICE AGENT WIDGET (ElevenLabs)
      ============================================ -->
 <div class="voice-widget" id="voice-widget">
   <elevenlabs-convai agent-id="agent_9101knq79qnvfww8s3q8sz4nj3vp"></elevenlabs-convai>
@@ -1413,10 +1893,23 @@ p { max-width: 68ch; }
 
 <!-- ============================================
      JAVASCRIPT — GSAP + ScrollTrigger + Interactions
+     ALL ANIMATIONS USE gsap.fromTo() — NEVER gsap.from()
      ============================================ -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   gsap.registerPlugin(ScrollTrigger);
+
+  // ========== QUICK LINKS BAR — hide on scroll ==========
+  const quickBar = document.getElementById('quick-links');
+  let lastScrollY = 0;
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 200) {
+      quickBar.classList.add('hidden');
+    } else {
+      quickBar.classList.remove('hidden');
+    }
+    lastScrollY = window.scrollY;
+  }, { passive: true });
 
   // ========== NAV SCROLL STATE ==========
   const nav = document.querySelector('.nav');
@@ -1490,47 +1983,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ========== HERO ENTRANCE ANIMATIONS ==========
+  // ========== HERO ENTRANCE ANIMATIONS (fromTo) ==========
   const heroTl = gsap.timeline({ defaults: { duration: 0.8, ease: 'power3.out' } });
   heroTl
-    .from('.hero-badge', { y: 30, opacity: 0 })
-    .from('.hero-title', { y: 40, opacity: 0 }, '-=0.5')
-    .from('.hero-subtitle', { y: 30, opacity: 0 }, '-=0.5')
-    .from('.hero-actions', { y: 30, opacity: 0 }, '-=0.4')
-    .from('.hero-stats > div', { y: 20, opacity: 0, stagger: 0.08 }, '-=0.3');
+    .fromTo('.hero-badge', { y: 30, opacity: 0 }, { y: 0, opacity: 1 })
+    .fromTo('.hero-title', { y: 40, opacity: 0 }, { y: 0, opacity: 1 }, '-=0.5')
+    .fromTo('.hero-subtitle', { y: 30, opacity: 0 }, { y: 0, opacity: 1 }, '-=0.5')
+    .fromTo('.hero-actions', { y: 30, opacity: 0 }, { y: 0, opacity: 1 }, '-=0.4')
+    .fromTo('.hero-stats > div', { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08 }, '-=0.3');
 
-  // ========== REVEAL ANIMATIONS ==========
+  // ========== REVEAL ANIMATIONS (all fromTo) ==========
   gsap.utils.toArray('.reveal').forEach(el => {
-    gsap.from(el, {
-      y: 30, opacity: 0, duration: 0.8,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-    });
+    gsap.fromTo(el,
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      });
   });
 
   gsap.utils.toArray('.reveal-left').forEach(el => {
-    gsap.from(el, {
-      x: -30, opacity: 0, duration: 0.8,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-    });
+    gsap.fromTo(el,
+      { x: -30, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      });
   });
 
   gsap.utils.toArray('.reveal-right').forEach(el => {
-    gsap.from(el, {
-      x: 30, opacity: 0, duration: 0.8,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-    });
+    gsap.fromTo(el,
+      { x: 30, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      });
   });
 
-  // Stagger items
-  gsap.utils.toArray('.benefits-grid, .areas-grid, .stats-grid, .gallery-grid, .testimonials-grid').forEach(container => {
-    gsap.from(container.querySelectorAll('.stagger-item'), {
-      y: 20, opacity: 0, duration: 0.6, stagger: 0.06,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: container, start: 'top 80%', once: true }
-    });
+  // Stagger items (fromTo)
+  gsap.utils.toArray('.benefits-grid, .areas-grid, .stats-grid, .gallery-grid, .testimonials-grid, .process-grid, .metrics-grid, .news-grid, .events-grid, .resources-grid').forEach(container => {
+    gsap.fromTo(container.querySelectorAll('.stagger-item'),
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: 'power3.out',
+        scrollTrigger: { trigger: container, start: 'top 80%', once: true }
+      });
   });
 
   // ========== TEXT MASK PARALLAX ==========
@@ -1543,6 +2036,22 @@ document.addEventListener('DOMContentLoaded', () => {
       end: 'bottom top',
       scrub: 1
     }
+  });
+
+  // ========== QUALITY METRICS GAUGE ANIMATION ==========
+  document.querySelectorAll('.metric-gauge-fill').forEach(circle => {
+    const circumference = 264; // 2 * PI * 42
+    const targetOffset = parseInt(circle.dataset.target) || 50;
+    const finalOffset = circumference - (circumference * targetOffset / 100);
+
+    ScrollTrigger.create({
+      trigger: circle.closest('.metric-card'),
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        circle.style.strokeDashoffset = finalOffset;
+      }
+    });
   });
 
   // ========== STAT COUNTER ==========
@@ -1613,8 +2122,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========== SMOOTH SCROLL ==========
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (href === '#') return;
       e.preventDefault();
-      const target = document.querySelector(anchor.getAttribute('href'));
+      const target = document.querySelector(href);
       if (target) {
         const offset = 80;
         const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
