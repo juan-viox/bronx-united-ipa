@@ -1,0 +1,38 @@
+{
+  "agentId": "agent_9101knq79qnvfww8s3q8sz4nj3vp",
+  "agentName": "Bronx United IPA - Membership Coordinator",
+  "knowledgeBaseId": "FKUsSPGlsUbD6WFTudeU",
+  "knowledgeBaseName": "Bronx United IPA - Complete Guide",
+  "voiceId": "EXAVITQu4vr4xnSDxMaL",
+  "voiceName": "Sarah - Mature, Reassuring, Confident",
+  "llm": "gemini-2.5-flash",
+  "language": "en",
+  "guardrails": {
+    "no_medical_advice": true,
+    "stay_on_topic": true,
+    "no_competitor_discussion": true,
+    "privacy_protection": true
+  },
+  "widget": {
+    "embedCode": "<elevenlabs-convai agent-id=\"agent_9101knq79qnvfww8s3q8sz4nj3vp\"></elevenlabs-convai>\n<script src=\"https://elevenlabs.io/convai-widget/index.js\" async type=\"text/javascript\"></script>",
+    "variant": "compact",
+    "placement": "bottom-right"
+  },
+  "twilioPhoneNumber": null,
+  "twilioPhoneId": null,
+  "twilioNote": "Twilio credentials verified. 14 existing numbers found but all are assigned to other services. Purchase a new number or reassign one to connect a phone line.",
+  "urls": {
+    "agentDashboard": "https://elevenlabs.io/app/conversational-ai/agent_9101knq79qnvfww8s3q8sz4nj3vp",
+    "shareableLink": "https://elevenlabs.io/app/talk-to?agent_id=agent_9101knq79qnvfww8s3q8sz4nj3vp"
+  },
+  "createdAt": "2026-04-08",
+  "business": {
+    "name": "Bronx United IPA, Inc.",
+    "type": "Independent Practice Association",
+    "phone": "(646) 417-0500",
+    "email": "providerrelations@unitedipas.com",
+    "address": "140 Wadsworth Ave., Suite 4, New York, NY 10033",
+    "hours": "Monday-Friday, 9 AM - 5 PM",
+    "serviceAreas": ["The Bronx", "Manhattan", "Brooklyn", "Queens", "Buffalo", "Rockland County"]
+  }
+}
