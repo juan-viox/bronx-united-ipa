@@ -18,9 +18,10 @@
     "variant": "compact",
     "placement": "bottom-right"
   },
-  "twilioPhoneNumber": null,
-  "twilioPhoneId": null,
-  "twilioNote": "Twilio credentials verified. 14 existing numbers found but all are assigned to other services. Purchase a new number or reassign one to connect a phone line.",
+  "twilioPhoneNumber": "+17186827415",
+  "twilioPhoneId": "phnum_3401knq8c0g5eb8sbznx53vymajd",
+  "twilioPhoneSid": "PN035e3f193a24e971af77a1e17f42c0bc",
+  "twilioNote": "Phone number (718) 682-7415 purchased and connected to ElevenLabs voice agent on 2026-04-08.",
   "urls": {
     "agentDashboard": "https://elevenlabs.io/app/conversational-ai/agent_9101knq79qnvfww8s3q8sz4nj3vp",
     "shareableLink": "https://elevenlabs.io/app/talk-to?agent_id=agent_9101knq79qnvfww8s3q8sz4nj3vp"

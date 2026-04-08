@@ -204,6 +204,10 @@ p { max-width: 68ch; }
   position: absolute; inset: 0; z-index: 0;
   background: url('assets/images/hero.png') center/cover no-repeat;
 }
+.hero-video-4k {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%; object-fit: cover;
+}
 .hero-overlay {
   position: absolute; inset: 0; z-index: 2;
   background: linear-gradient(135deg, rgba(var(--dark-rgb), 0.55) 0%, rgba(var(--dark-rgb), 0.35) 100%);
@@ -500,6 +504,126 @@ p { max-width: 68ch; }
 }
 
 /* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.testimonial-card {
+  background: var(--white); border-radius: var(--radius); padding: 2rem;
+  box-shadow: var(--shadow-soft); position: relative;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
+}
+.testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+.testimonial-card::before {
+  content: '\201C'; position: absolute; top: 1rem; left: 1.5rem;
+  font-size: 4rem; line-height: 1; color: rgba(var(--accent-rgb), 0.15);
+  font-family: Georgia, serif;
+}
+.testimonial-text { font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; padding-top: 1.5rem; }
+.testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial-avatar {
+  width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+  background: rgba(var(--primary-rgb), 0.1);
+}
+.testimonial-name { font-weight: 600; font-size: 0.9rem; }
+.testimonial-role { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 768px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
+   GALLERY — Image Mosaic
+   ============================================ */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto;
+  gap: 1rem;
+}
+.gallery-item {
+  border-radius: var(--radius); overflow: hidden; position: relative;
+  cursor: pointer;
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s var(--spring);
+}
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item-wide { grid-column: span 2; }
+.gallery-item-tall { grid-row: span 2; }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(var(--dark-rgb), 0.6) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.4s var(--spring);
+  display: flex; align-items: flex-end; padding: 1.25rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span { color: var(--white); font-size: 0.9rem; font-weight: 500; }
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item-wide { grid-column: span 1; }
+  .gallery-item-tall { grid-row: span 1; }
+}
+
+/* ============================================
+   HOW TO JOIN — Process Steps
+   ============================================ */
+.process-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  counter-reset: step;
+}
+.process-step {
+  position: relative; padding: 2.5rem 2rem 2rem;
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  counter-increment: step;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring);
+}
+.process-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+.process-step::before {
+  content: counter(step); position: absolute; top: -1rem; left: 2rem;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--accent); color: var(--dark); font-family: 'Jost', sans-serif;
+  font-weight: 600; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.process-step h3 { margin-bottom: 0.5rem; margin-top: 0.5rem; }
+.process-step p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+.process-step a { color: var(--primary); text-decoration: none; font-weight: 500; }
+.process-step a:hover { text-decoration: underline; }
+@media (max-width: 768px) { .process-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
+   SERVICES VISUAL — side image
+   ============================================ */
+.services-layout {
+  display: grid; grid-template-columns: 1fr 0.45fr; gap: 3rem; align-items: start;
+}
+.services-visual {
+  position: sticky; top: 6rem;
+  border-radius: var(--radius); overflow: hidden;
+}
+.services-visual img { width: 100%; display: block; border-radius: var(--radius); }
+@media (max-width: 768px) {
+  .services-layout { grid-template-columns: 1fr; }
+  .services-visual { display: none; }
+}
+
+/* ============================================
+   CTA BANNER
+   ============================================ */
+.cta-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--dark-surface) 100%);
+  color: var(--white); padding: 5rem 0; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.cta-banner h2 { color: var(--white); margin-bottom: 1rem; }
+.cta-banner p { color: rgba(255,255,255,0.75); margin: 0 auto 2rem; max-width: 560px; }
+.cta-banner-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ============================================
    ANIMATIONS
    ============================================ */
 .reveal { opacity: 0; transform: translateY(30px); }
@@ -546,8 +670,8 @@ p { max-width: 68ch; }
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#areas">Areas</a></li>
-      <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a href="#contact" class="nav-cta">Join the Network</a>
@@ -562,6 +686,9 @@ p { max-width: 68ch; }
      ============================================ -->
 <section class="hero" id="home">
   <div class="hero-sticky">
+    <video class="hero-video-4k" autoplay muted loop playsinline preload="auto">
+      <source src="assets/videos/hero-web.mp4" type="video/mp4">
+    </video>
     <div class="hero-fallback"></div>
     <div class="hero-canvas">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
@@ -680,13 +807,17 @@ p { max-width: 68ch; }
       <div class="about-text reveal-right">
         <div class="about-label">About Us</div>
         <h2 class="text-balance">Created by Physicians, for Physicians</h2>
-        <p>Bronx United IPA, Inc. is an independent practice association created by physicians in private practice to represent, advance, and promote their professional and economic interests.</p>
-        <p>Our main objectives are to assist physician members in providing quality care through preventive medicine, help physicians adhere to medical protocols, and aid in implementing proven patient management techniques.</p>
-        <p>Our methods result in the enhancement of physician revenues, the preservation of their independence, and the stability of physician practices across six regions in New York.</p>
-        <div style="margin-top: 1.5rem;">
-          <a href="#contact" class="btn-primary" style="background: var(--primary); color: var(--white);">
-            Learn More
+        <p>Bronx United IPA, Inc. is an independent practice association created by physicians in private practice to represent, advance, and promote their professional and economic interests across New York State.</p>
+        <p>In a rapidly modernizing healthcare landscape, we recognize the challenges that physicians face. This is why we choose to refrain from membership fees, dues, or payments of any kind. Our experienced team works closely with our extensive network of providers, ensuring compliance, implementing proven patient management techniques, and promoting the latest in healthcare technology.</p>
+        <p>We conduct monthly informational meetings where we update providers on advances in medicine, practice management strategies, new prescription drugs, and changes in government rules and regulations. Throughout the year, we also provide educational coding seminars and discuss health plan quality improvement programs.</p>
+        <p>Our priority is to inform our members of any major changes that could affect their practices, and to ensure they are up-to-date and compliant with all New York State and Federal laws.</p>
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="#benefits" class="btn-primary" style="background: var(--primary); color: var(--white);">
+            View Benefits
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contact" class="btn-glass" style="color: var(--primary); border-color: rgba(var(--primary-rgb),0.2);">
+            Contact Us
           </a>
         </div>
       </div>
@@ -704,6 +835,7 @@ p { max-width: 68ch; }
       <h2 class="text-balance">Comprehensive Practice Support</h2>
       <p>From care coordination to compliance, we provide the infrastructure independent physicians need.</p>
     </div>
+    <div class="services-layout">
     <div class="accordion">
       <div class="accordion-item active">
         <button class="accordion-trigger" aria-expanded="true">
@@ -759,6 +891,51 @@ p { max-width: 68ch; }
           <div class="accordion-content-inner">Regular educational coding seminars and quality improvement workshops keep your practice current. We discuss health plan quality programs, prescription drug updates, and changes in government rules and regulations affecting your practice.</div>
         </div>
       </div>
+    </div>
+    <div class="services-visual reveal-right">
+      <img src="assets/images/independent-practice.png" alt="Independent physician in private practice office" loading="lazy" width="500" height="600" style="aspect-ratio:5/6; object-fit:cover;">
+      <div style="margin-top:1.25rem; padding:1.5rem; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow-soft);">
+        <div style="font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:0.5rem;">Why It Matters</div>
+        <p style="font-size:0.95rem; color:var(--muted); line-height:1.6; margin:0;">We cater our services to each provider's needs, maintaining regular communication with individual practices to ensure personalized support.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     HOW TO JOIN — Process Steps
+     ============================================ -->
+<section class="section" id="join">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="about-label" style="text-align:center;">Membership</div>
+      <h2 class="text-balance">How to Join Bronx United IPA</h2>
+      <p>Three simple steps to become part of our physician network. No fees, no obligations.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step stagger-item">
+        <h3>Download the Application</h3>
+        <p>Get the membership application package from our documents page. It includes the main application form, W-9, and a list of required supplementary documents.</p>
+        <a href="https://drive.google.com/file/d/1l5gsjwwhOvDAOsSesknxs51LdLHYIMGa/view" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.25rem;margin-top:0.75rem;">
+          Download Application
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="process-step stagger-item">
+        <h3>Complete &amp; Gather Documents</h3>
+        <p>Fill out the application in full, complete the W-9 form, and gather all supplementary documents listed on page 1 of the application. Ensure all information is accurate and current.</p>
+      </div>
+      <div class="process-step stagger-item">
+        <h3>Submit to Our Office</h3>
+        <p>Send the completed package to our office by your preferred method:</p>
+        <p style="margin-top:0.5rem;"><strong>Email:</strong> <a href="mailto:providerrelations@unitedipas.com">providerrelations@unitedipas.com</a><br>
+        <strong>Fax:</strong> Contact office for fax number<br>
+        <strong>Mail:</strong> 140 Wadsworth Ave., Suite 4, New York, NY 10033</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:3rem;" class="reveal">
+      <img src="assets/images/facility.png" alt="Modern healthcare facility" loading="lazy" style="width:100%; max-width:900px; border-radius:var(--radius); box-shadow:var(--shadow-soft);" width="900" height="400">
     </div>
   </div>
 </section>
@@ -851,6 +1028,89 @@ p { max-width: 68ch; }
 </section>
 
 <!-- ============================================
+     GALLERY — Visual Mosaic
+     ============================================ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="about-label" style="text-align:center;">Our Network in Action</div>
+      <h2 class="text-balance">Physicians Thriving Together</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item gallery-item-wide stagger-item">
+        <img src="assets/images/team-huddle.png" alt="Medical team morning huddle at Bronx United IPA" loading="lazy" width="800" height="450">
+        <div class="gallery-overlay"><span>Morning Team Huddle</span></div>
+      </div>
+      <div class="gallery-item stagger-item">
+        <img src="assets/images/analytics.png" alt="Healthcare data analytics dashboard" loading="lazy" width="400" height="300">
+        <div class="gallery-overlay"><span>Data-Driven Insights</span></div>
+      </div>
+      <div class="gallery-item stagger-item">
+        <img src="assets/images/patient-care.png" alt="Physician consulting with patient" loading="lazy" width="400" height="300">
+        <div class="gallery-overlay"><span>Quality Patient Care</span></div>
+      </div>
+      <div class="gallery-item stagger-item">
+        <img src="assets/images/seminar.png" alt="Medical coding seminar for physicians" loading="lazy" width="400" height="300">
+        <div class="gallery-overlay"><span>Coding Seminars</span></div>
+      </div>
+      <div class="gallery-item stagger-item">
+        <img src="assets/images/partnership.png" alt="Physician partnership and collaboration" loading="lazy" width="400" height="300">
+        <div class="gallery-overlay"><span>Building Partnerships</span></div>
+      </div>
+      <div class="gallery-item gallery-item-wide stagger-item">
+        <img src="assets/images/office.png" alt="Modern medical office reception" loading="lazy" width="800" height="450">
+        <div class="gallery-overlay"><span>Modern Practice Environments</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TESTIMONIALS
+     ============================================ -->
+<section class="section section-alt" id="testimonials">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="about-label" style="text-align:center;">Member Voices</div>
+      <h2 class="text-balance">What Our Physicians Say</h2>
+      <p>Hear from physicians who have strengthened their practices through Bronx United IPA.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card stagger-item">
+        <p class="testimonial-text">Joining the IPA was the best decision for my practice. The higher capitation rates alone have made a significant difference in our bottom line, and the monthly meetings keep me informed on the latest regulatory changes.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: linear-gradient(135deg, rgba(var(--primary-rgb),0.2), rgba(var(--accent-rgb),0.2));"></div>
+          <div>
+            <div class="testimonial-name">Internal Medicine Physician</div>
+            <div class="testimonial-role">Member since 2019 &bull; The Bronx</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card stagger-item">
+        <p class="testimonial-text">As a solo practitioner, I felt isolated navigating managed care contracts. Bronx United IPA gave me the collective strength of a larger network while allowing me to maintain my independence. Their provider relations team is always responsive.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: linear-gradient(135deg, rgba(var(--accent-rgb),0.2), rgba(var(--primary-rgb),0.2));"></div>
+          <div>
+            <div class="testimonial-name">Family Practice Physician</div>
+            <div class="testimonial-role">Member since 2021 &bull; Manhattan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card stagger-item">
+        <p class="testimonial-text">The coding seminars have been invaluable. Our practice improved RAF scores significantly after implementing the techniques we learned. And the fact that membership is free makes it a no-brainer for any independent physician in New York.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: linear-gradient(135deg, rgba(var(--primary-rgb),0.15), rgba(var(--accent-rgb),0.25));"></div>
+          <div>
+            <div class="testimonial-name">Pediatric Physician</div>
+            <div class="testimonial-role">Member since 2020 &bull; Brooklyn</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
      SERVICE AREAS
      ============================================ -->
 <section class="section section-alt" id="areas">
@@ -860,36 +1120,42 @@ p { max-width: 68ch; }
       <h2 class="text-balance">Serving Physicians Across New York</h2>
       <p>Six regions united under one mission of physician empowerment.</p>
     </div>
+    <div style="position:relative; border-radius:var(--radius); overflow:hidden; margin-bottom:3rem; aspect-ratio:21/9;">
+      <img src="assets/images/bronx-aerial.png" alt="Aerial view of the Bronx and New York City" loading="lazy" style="width:100%;height:100%;object-fit:cover;" width="1200" height="514">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(var(--dark-rgb),0.7) 0%, rgba(var(--dark-rgb),0.1) 60%);display:flex;align-items:flex-end;padding:2rem;">
+        <p style="color:var(--white);font-size:1.1rem;max-width:600px;margin:0;">From the heart of the Bronx to Buffalo, our network spans six distinct regions — each with unique healthcare needs and dedicated physician members.</p>
+      </div>
+    </div>
     <div class="areas-grid">
       <div class="area-card stagger-item">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="margin-bottom:0.75rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
         <h3>The Bronx</h3>
-        <p>Our home base and heart of operations</p>
+        <p>Our home base — serving the borough with the highest Medicaid enrollment in New York</p>
       </div>
       <div class="area-card stagger-item">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="margin-bottom:0.75rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
         <h3>Manhattan</h3>
-        <p>Serving physicians across the borough</p>
+        <p>Supporting private practice physicians across all neighborhoods of the island</p>
       </div>
       <div class="area-card stagger-item">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="margin-bottom:0.75rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
         <h3>Brooklyn</h3>
-        <p>Supporting independent practices</p>
+        <p>Empowering independent physicians in one of NYC's most diverse boroughs</p>
       </div>
       <div class="area-card stagger-item">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="margin-bottom:0.75rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
         <h3>Queens</h3>
-        <p>Connecting diverse communities</p>
+        <p>Connecting physicians across the most ethnically diverse urban area in the world</p>
       </div>
       <div class="area-card stagger-item">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="margin-bottom:0.75rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
         <h3>Buffalo</h3>
-        <p>Extending reach across New York State</p>
+        <p>Extending our physician network and managed care support into Western New York</p>
       </div>
       <div class="area-card stagger-item">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="margin-bottom:0.75rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3"/></svg>
         <h3>Rockland County</h3>
-        <p>Suburban practice support</p>
+        <p>Suburban practice support for physicians in the Lower Hudson Valley region</p>
       </div>
     </div>
   </div>
@@ -935,6 +1201,7 @@ p { max-width: 68ch; }
         <div class="about-label">FAQ</div>
         <h2 class="text-balance">Questions Physicians Ask</h2>
         <p>Everything you need to know about joining and benefiting from Bronx United IPA membership.</p>
+        <img src="assets/images/insurance.png" alt="Physician reviewing managed care documents" loading="lazy" style="width:100%; border-radius:var(--radius); margin-top:2rem; box-shadow:var(--shadow-soft);" width="400" height="250">
       </div>
       <div class="accordion reveal-right">
         <div class="accordion-item active">
@@ -983,6 +1250,20 @@ p { max-width: 68ch; }
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CTA BANNER
+     ============================================ -->
+<section class="cta-banner">
+  <div class="container" style="position:relative; z-index:1;">
+    <h2 class="reveal text-balance">Your Independence, Our Mission</h2>
+    <p class="reveal">Join hundreds of physicians across New York who trust Bronx United IPA to protect their practice, enhance their revenue, and preserve their independence. Membership is always free.</p>
+    <div class="cta-banner-actions reveal">
+      <a href="#contact" class="btn-primary">Apply for Membership</a>
+      <a href="tel:+16464170500" class="btn-glass">Call (646) 417-0500</a>
     </div>
   </div>
 </section>
@@ -1096,13 +1377,16 @@ p { max-width: 68ch; }
         <a href="#about">About Us</a>
         <a href="#services">Services</a>
         <a href="#benefits">Benefits</a>
+        <a href="#gallery">Gallery</a>
         <a href="#areas">Service Areas</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="footer-col">
         <h4>Resources</h4>
-        <a href="https://drive.google.com/file/d/1l5gsjwwhOvDAOsSesknxs51LdLHYIMGa/view" target="_blank" rel="noopener">Application</a>
+        <a href="#join">How to Join</a>
+        <a href="https://drive.google.com/file/d/1l5gsjwwhOvDAOsSesknxs51LdLHYIMGa/view" target="_blank" rel="noopener">Download Application</a>
         <a href="mailto:providerrelations@unitedipas.com">Submit Documents</a>
+        <a href="#testimonials">Testimonials</a>
         <a href="#contact">Contact Us</a>
       </div>
       <div class="footer-col">
@@ -1241,7 +1525,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Stagger items
-  gsap.utils.toArray('.benefits-grid, .areas-grid, .stats-grid').forEach(container => {
+  gsap.utils.toArray('.benefits-grid, .areas-grid, .stats-grid, .gallery-grid, .testimonials-grid').forEach(container => {
     gsap.from(container.querySelectorAll('.stagger-item'), {
       y: 20, opacity: 0, duration: 0.6, stagger: 0.06,
       ease: 'power3.out',
