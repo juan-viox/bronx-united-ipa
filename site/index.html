@@ -228,15 +228,17 @@ p { max-width: 68ch; }
   position: absolute; inset: 0; z-index: 1;
 }
 .hero-canvas canvas {
-  width: 100%; height: 100%; object-fit: cover;
+  width: 100%; height: 100%; object-fit: contain;
 }
 .hero-fallback {
   position: absolute; inset: 0; z-index: 0;
-  background: url('assets/images/hero.png') center/cover no-repeat;
+  background: url('assets/images/hero.png') center/contain no-repeat;
+  background-color: var(--dark-surface);
 }
 .hero-video-4k {
   position: absolute; inset: 0; z-index: 0;
-  width: 100%; height: 100%; object-fit: cover;
+  width: 100%; height: 100%; object-fit: contain;
+  background: var(--dark-surface);
 }
 .hero-overlay {
   position: absolute; inset: 0; z-index: 2;
