@@ -7,6 +7,9 @@
 <meta name="description" content="Bronx United IPA, Inc. is an independent practice association representing physicians across The Bronx, Manhattan, Brooklyn, Queens, Buffalo, and Rockland County. Free membership, higher capitation rates, and full practice support.">
 <meta name="keywords" content="Bronx United IPA, independent practice association, physician network, private practice, managed care, New York physicians, IPA membership, healthcare, preventive medicine">
 <meta name="author" content="Bronx United IPA, Inc.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="geo.region" content="US-NY">
+<meta name="geo.placename" content="New York">
 <link rel="canonical" href="https://bronx-united-ipa.vercel.app">
 
 <!-- Open Graph -->
@@ -16,6 +19,9 @@
 <meta property="og:url" content="https://bronx-united-ipa.vercel.app">
 <meta property="og:site_name" content="Bronx United IPA">
 <meta property="og:image" content="https://bronx-united-ipa.vercel.app/assets/images/hero.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="en_US">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
@@ -25,6 +31,10 @@
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a5276'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'>B</text></svg>">
+
+<!-- Preload Critical Assets -->
+<link rel="preload" href="assets/images/logo-original.png" as="image">
+<link rel="preload" href="assets/frames/frame_0001.jpg" as="image">
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +63,71 @@
     "postalCode": "10033",
     "addressCountry": "US"
   },
-  "areaServed": ["The Bronx", "Manhattan", "Brooklyn", "Queens", "Buffalo", "Rockland County"]
+  "areaServed": ["The Bronx", "Manhattan", "Brooklyn", "Queens", "Buffalo", "Rockland County"],
+  "logo": "https://bronx-united-ipa.vercel.app/assets/images/logo-original.png",
+  "image": "https://bronx-united-ipa.vercel.app/assets/images/hero.png",
+  "priceRange": "Free",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "09:00",
+    "closes": "17:00"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+16464170500",
+    "contactType": "membership",
+    "availableLanguage": ["English","Spanish"]
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I become a member of Bronx United IPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the application from our website, complete it with a W-9 and supplementary documents, then email it to providerrelations@unitedipas.com, fax it, or mail it to 140 Wadsworth Ave., Suite 4, New York, NY 10033."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a membership fee for Bronx United IPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We refrain from membership fees, dues, or payments of any kind. Our full range of services is provided at no cost to members."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What areas does Bronx United IPA serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We serve physicians across The Bronx, Manhattan, Brooklyn, Queens, Buffalo, and Rockland County — six distinct regions in New York State."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Bronx United IPA help with managed care?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We negotiate higher capitation rates on your behalf, serve as a liaison between your practice and insurance companies, and provide regular updates on health plan quality improvement programs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What educational opportunities does Bronx United IPA offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monthly informational meetings covering medical advances, practice management, new drugs, and regulations. Plus quarterly coding seminars and quality improvement workshops."
+      }
+    }
+  ]
 }
 </script>
 

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bronx-united-ipa.vercel.app/sitemap.xml
